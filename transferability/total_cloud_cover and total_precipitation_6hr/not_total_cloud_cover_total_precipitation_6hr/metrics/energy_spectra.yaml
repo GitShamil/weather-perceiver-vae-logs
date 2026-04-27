@@ -1,0 +1,17 @@
+# @package _global_
+
+energy_spectra:
+  device: "cpu"
+  # Глобальный спектр через сферические гармоники
+  planet:
+    enabled: true
+    lmax: 360           # максимальное волновое число (360 для сетки 0.25°)
+    norm: "ortho"       # нормировка для SHT
+  
+  # Региональные спектры через FFT
+  regions:
+    enabled: true
+    europe:     {lat: [35, 70], lon: [-10, 40]}
+    north_america: {lat: [25, 55], lon: [230, 300]}
+    australia:  {lat: [-40, -10], lon: [110, 155]}
+  

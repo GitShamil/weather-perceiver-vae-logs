@@ -1,0 +1,30 @@
+# eval config - для получения метрик по валидации
+
+defaults:
+  - data: train_vars
+  - model: aurora
+  - compressor: dcae
+  - metrics/energy_spectra
+  - _self_
+
+seed: 42
+device: cuda
+# Даты и параметры загрузки данных
+data:
+  val:
+    start_date: "2022-01-02"
+    end_date: "2022-01-03"
+    sampling_strategy: "monthly_days"
+    days_of_month: [2,3]
+  batch_size: 1
+  num_workers: 0
+  pin_memory: true
+  shuffle: false
+  downsample_factor: 1
+
+# Пути для обучения (локальные данные)
+paths:
+  data_dir: ./data
+  climatology_cache_dir: ./data/climatology
+  climatology_url: "gs://weatherbench2/datasets/era5-hourly-climatology/1990-2019_6h_1440x721.zarr"
+  saved_metrics_dir: ./eval_results

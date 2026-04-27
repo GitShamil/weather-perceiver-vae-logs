@@ -1,0 +1,62 @@
+# @package _global_
+# Trainer, checkpoint, logging, callbacks, metrics
+
+trainer:
+  max_epochs: 30
+  device: cuda
+  precision: fp32
+  gradient_clip_val: 1.0
+  accumulate_grad_batches: 1
+  limit_train_batches: null
+  limit_val_batches: null
+  deterministic: true
+  train_metrics_batches: 100000
+  activation_checkpointing:
+    enabled: False
+    # Memory/runtime tradeoff for training.
+    # Lives in trainer config because it controls how we train,
+    # not the Aurora architecture itself.
+    module_names:
+      - PerceiverAttention
+      - PerceiverResampler
+      - Perceiver3DEncoder
+      - Perceiver3DDecoder
+      - MLP
+      - LevelPatchEmbed
+      - LevelConditioned
+      - LinearPatchReconstruction
+      - ResBlock
+      - EfficientViTBlock
+      - DCDownBlock2d
+      - DCUpBlock2d
+
+checkpoint:
+  save_dir: configs4/checkpoints/baseline1
+  save_every_n_epochs: 1
+  save_best: true
+  monitor_metric: val/loss/total
+  mode: min
+  max_checkpoints: 5
+
+logging:
+  log_dir: configs4/logs
+  log_every_n_steps: 1
+  experiment_name: baseline1
+  log_images_every_n_epochs: 1
+  visualization_vars:
+    - 2t
+    - msl
+    - specific_humidity_850
+
+callbacks:
+  early_stopping:
+    enabled: true
+    monitor: val/loss/total
+    patience: 3
+    mode: min
+    min_delta: 0.0
+  progress:
+    print_every: 10
+
+metrics:
+  compute_acc: false

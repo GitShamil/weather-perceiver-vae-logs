@@ -1,0 +1,18 @@
+# Download config - для скриптов скачивания данных
+
+defaults:
+  - data: download_vars
+  - _self_
+
+# Параметры скачивания
+download:
+  start_date: "2015-01-01"
+  end_date: "2020-01-01"
+  output_dir: ./data
+
+# Источники данных
+paths:
+  data_dir: ./data
+  climatology_cache_dir: ./data/climatology
+  era5_url: "gs://weatherbench2/datasets/era5/1959-2023_01_10-wb13-6h-1440x721_with_derived_variables.zarr"
+  climatology_url: "gs://weatherbench2/datasets/era5-hourly-climatology/1990-2019_6h_1440x721.zarr"

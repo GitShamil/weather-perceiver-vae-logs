@@ -1,0 +1,28 @@
+# @package model
+# Aurora model parameters
+
+latent_levels: 4
+patch_size: 2
+embed_dim: 512
+num_heads: 8
+mlp_ratio: 4.0
+drop_rate: 0.0
+enc_depth: 3
+dec_depth: 3
+dec_mlp_ratio: 2.0
+perceiver_ln_eps: 1e-5
+atmos_static_vars: False
+
+checkpoint_path: 
+strict: False
+
+# Настройки заморозки весов
+freezing_mode:
+  # Режимы: "full_model" (всё учим), "all_projectors" (только проекторы), 
+  #         "specific_projectors" (конкретные переменные), "specific_levels" (конкретные уровни)
+  mode: "full_model"
+  
+  # Для mode: "specific_projectors" - список переменных для разморозки
+  variables: ["10u", "10v"]
+  # Для mode: "specific_levels" - список уровней для разморозки
+  levels: [850, 925, 1000]

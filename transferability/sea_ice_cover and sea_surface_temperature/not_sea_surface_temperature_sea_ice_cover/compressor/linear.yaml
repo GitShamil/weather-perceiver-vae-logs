@@ -1,0 +1,5 @@
+# @package compressor
+# Linear compressor (`D -> D`).
+
+type: linear
+params: {}

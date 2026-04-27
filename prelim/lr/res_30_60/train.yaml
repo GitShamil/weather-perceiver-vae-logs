@@ -1,0 +1,37 @@
+# Train config - для обучения модели
+
+defaults:
+  - data: train_vars
+  - model: aurora
+  - compressor: dcae
+  - training/trainer
+  - training/optimizer
+  - training/loss
+  - _self_
+
+seed: 42
+
+# Даты и параметры загрузки данных
+data:
+  train:
+    start_date: "2015-01-01"
+    end_date: "2019-01-01"
+    sampling_strategy: "fixed_batches"
+    num_indices_per_epoch: 500
+  val:
+    start_date: "2019-01-01"
+    end_date: "2020-01-01"
+    sampling_strategy: "monthly_days"
+    days_of_month: [10,25]
+  batch_size: 4
+  val_batch_size: 4
+  num_workers: 0
+  pin_memory: true
+  shuffle: true
+  downsample_factor: 6
+
+# Пути для обучения (локальные данные)
+paths:
+  data_dir: ./data
+  climatology_cache_dir: ./data/climatology
+  climatology_url: "gs://weatherbench2/datasets/era5-hourly-climatology/1990-2019_6h_1440x721.zarr"

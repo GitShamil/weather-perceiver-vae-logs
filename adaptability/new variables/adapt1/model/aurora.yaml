@@ -1,0 +1,35 @@
+# @package model
+# Aurora model parameters
+
+latent_levels: 4
+patch_size: 2
+embed_dim: 256
+num_heads: 8
+mlp_ratio: 4.0
+drop_rate: 0.0
+enc_depth: 3
+dec_depth: 3
+dec_mlp_ratio: 2.0
+perceiver_ln_eps: 1e-5
+atmos_static_vars: False
+
+checkpoint_path: configs5/total=0.0103.ckpt
+strict: False
+
+# Настройки заморозки весов
+freezing_mode:
+  # Режимы: "full_model" (всё учим), "all_projectors" (только проекторы), 
+  #         "latent_projection" (только latent_projection),
+  #         "specific_projectors" (конкретные переменные), "specific_levels" (конкретные уровни)
+  mode: "full_model"
+
+  schedule:
+    - start_step: 0
+      mode: "specific_projectors"
+      variables: ["sp", "tp6h", "tcc", "sd", "sst", "siconc", "w", "z"]
+    - start_step: 100
+      mode: "all_projectors"
+    - start_step: 200
+      mode: "all_except_latent_projection"
+    - start_step: 300
+      mode: "full_model"

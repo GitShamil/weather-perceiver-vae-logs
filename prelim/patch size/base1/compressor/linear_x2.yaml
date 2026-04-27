@@ -1,0 +1,5 @@
+# @package compressor
+# Legacy-style linear expansion (`D -> 2D`).
+
+type: linear_x2
+params: {}
